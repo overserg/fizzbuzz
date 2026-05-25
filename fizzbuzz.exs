@@ -1,13 +1,19 @@
 defmodule FizzBuzz do
     def main() do
-        Enum.each(1..100, &fizzbuzz/1)
+        1..100
+        |> Enum.map(&fizzbuzz/1)
+        |> Enum.join(" ")
+        |> IO.puts()
     end
+    @spec fizzbuzz(integer()) :: String,t()
     def fizzbuzz(number) do
+        div_by_3 = rem(number, 3) == 0
+        div_by_5 = rem(number, 5) == 0
         cond do
-           rem(number, 3) == 0 and rem(number, 5) == 0 -> IO.puts("FizzBuzz")
-           rem(number, 3) == 0 -> IO.puts("Fizz")
-           rem(number, 5) == 0 -> IO.puts("Buzz")
-           true -> IO.puts(number)
+           div_by_3 and div_by_5 -> "FizzBuzz"
+           div_by_3 -> "Fizz"
+           div_by_5 -> "Buzz"
+           true -> to_string(number)
         end
     end
 end
